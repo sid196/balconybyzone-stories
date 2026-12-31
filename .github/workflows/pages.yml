@@ -23,6 +23,9 @@ jobs:
           mkdir -p _site/assets
           cp *.html sitemap.xml robots.txt _site/
           for f in assets-b64/*.b64; do base64 -d "$f" > "_site/assets/$(basename "$f" .b64)"; done
+          mkdir -p _site/indoorplantseasy/assets
+          cp indoorplantseasy/*.html indoorplantseasy/sitemap.xml indoorplantseasy/robots.txt _site/indoorplantseasy/
+          for f in indoorplantseasy/assets-b64/*.b64; do base64 -d "$f" > "_site/indoorplantseasy/assets/$(basename "$f" .b64)"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
