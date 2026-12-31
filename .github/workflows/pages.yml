@@ -21,7 +21,7 @@ jobs:
       - name: Build site (decode WebP assets)
         run: |
           mkdir -p _site/assets
-          cp index.html phoenix-balcony-no-drilling.html sitemap.xml robots.txt _site/
+          cp *.html sitemap.xml robots.txt _site/
           for f in assets-b64/*.b64; do base64 -d "$f" > "_site/assets/$(basename "$f" .b64)"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
